@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}EduAssist | AI Student Support{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-top">
+            <div class="bot-avatar">🎓</div>
+            <div class="app-header">
+                <h1 class="app-name">EduAssist</h1>
+                <p class="app-subtitle">AI Student Assistant</p>
+            </div>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            <span class="plus-icon">+</span> New Chat
+        </button>
+
+        <div class="recent-chats">
+            <label class="section-label">Recent Chats</label>
+            <div id="recentChatsList" class="chats-list">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <p class="version-tag">EduAssist v1.0</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CHAT AREA -->
+    <main class="chat-main">
+        <!-- TOP HEADER -->
+        <header class="chat-header">
+            <div class="header-left">
+                <button class="hamburger-menu" id="hamburgerBtn">☰</button>
+                <div class="online-status">
+                    <div class="status-dot"></div>
+                    <span>EduAssist is online</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-avatar">You</div>
+            </div>
+        </header>
+
+        <!-- CHAT MESSAGES WINDOW -->
+        <div class="chat-messages" id="chatMessages">
+            <!-- Welcome Card will be inserted here -->
+            <!-- Bot messages will be appended here -->
+        </div>
+
+        <!-- INPUT BAR -->
+        <footer class="chat-input-area">
+            <div class="input-wrapper">
+                <input
+                    id="messageInput"
+                    class="chat-input"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Ask me anything..."
+                    aria-label="Type your question"
+                >
+                <button class="send-btn" id="sendBtn" type="button" aria-label="Send message">
+                    ➤
+                </button>
+            </div>
+            <p class="input-disclaimer">EduAssist may make mistakes. Always verify important information with your university.</p>
+        </footer>
+    </main>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
